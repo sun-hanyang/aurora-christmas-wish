@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08091a">
+  <meta name="description" content="极光来信，一棵悬在星云里、可用手势操控的圣诞许愿树。">
+  <title>极光来信 · Aurora Wish</title>
+  <link rel="icon" href="assets/star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.5c.7 6 3.5 8.8 9.5 9.5-6 .7-8.8 3.5-9.5 9.5-.7-6-3.5-8.8-9.5-9.5 6-.7 8.8-3.5 9.5-9.5Z"/><path d="M5 4v4M3 6h4m11 11v4m-2-2h4"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-contract" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M5 6h3l1.4-2h5.2L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4.5v2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-move" viewBox="0 0 28 28"><path d="M9 19.4 6.6 15a1.35 1.35 0 0 1 2.2-1.5l2 2.3V8a1.2 1.2 0 1 1 2.4 0v4.1-6a1.2 1.2 0 0 1 2.4 0V12 8a1.2 1.2 0 1 1 2.4 0v5-3a1.2 1.2 0 1 1 2.4 0v6c0 3.2-1.6 5-3.6 6.4v2h-6.2v-2.1L9 19.4ZM3 7h4M5 5 3 7l2 2m18 5h3m-1.6-1.7L26 14l-1.6 1.7"/></symbol>
+    <symbol id="i-pinch" viewBox="0 0 28 28"><path d="M18.4 12.3V8.8a1.25 1.25 0 1 1 2.5 0v3.7-1.9a1.25 1.25 0 1 1 2.5 0v5.5c0 3.4-1.1 5-2.8 6.6v2h-7v-2.2c-1.7-.9-3-2-4.1-3.4l-2.4-2.7a1.5 1.5 0 0 1 2.2-2l2 1.7 1.5-2.7-2.7-1.9a1.4 1.4 0 0 1 1.5-2.4l4.3 2.7v-5a1.25 1.25 0 0 1 2.5 0v5.5ZM6 5v4M4 7h4"/></symbol>
+    <symbol id="i-fist" viewBox="0 0 28 28"><path d="M7.7 15v-4a1.5 1.5 0 0 1 3 0v2-4.2a1.5 1.5 0 0 1 3 0v4.5-5.8a1.5 1.5 0 0 1 3 0v5.8-4.2a1.5 1.5 0 0 1 3 0v5.4l.8-1.2a1.35 1.35 0 0 1 2.3 1.4l-2.1 4.7a7 7 0 0 1-2.8 3.2v2H11v-2.2C8.7 20.7 7.7 18.5 7.7 15Zm3 0c1.2-.9 2.9-1.2 4.8-.7M4 7v4M2 9h4m17-5v4m-2-2h4"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 6.5v3.2"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M12 7.4c.55 2.6 1.95 4.05 4.6 4.6-2.65.55-4.05 2-4.6 4.6-.55-2.6-1.95-4.05-4.6-4.6 2.65-.55 4.05-2 4.6-4.6Z"/><ellipse cx="12" cy="12" rx="10.5" ry="4.5" transform="rotate(-31 12 12)"/><path d="M6 3v4M4 5h4m13 11v4m-2-2h4"/></symbol>
+    <symbol id="i-palm" viewBox="0 0 28 28"><path d="M9.3 18.9 6.7 14a1.25 1.25 0 0 1 2-1.4l2.05 2.4V8.6a1.25 1.25 0 1 1 2.5 0v4.1-6.1a1.25 1.25 0 1 1 2.5 0v6.1-4.8a1.25 1.25 0 1 1 2.5 0v5.5-3a1.25 1.25 0 1 1 2.5 0v6.1c0 2.9-1.45 4.8-3.6 6.3v2h-6.2v-2.2Z"/><path d="M4 5v4M2 7h4m18-3v4m-2-2h4m-2 12 2-1m-22 3 2 1"/></symbol>
+  </svg>
+
+  <div class="page">
+    <div class="sky" aria-hidden="true"><canvas id="aurora"></canvas></div>
+    <header class="masthead">
+      <div class="wordmark">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+        <div><div class="brand-name">NOËL LAB</div><div class="brand-caption">极光来信</div></div>
+      </div>
+      <div class="masthead-center" aria-hidden="true"><span></span> AURORA OBSERVATORY <span></span></div>
+      <div class="utilities">
+        <button type="button" class="tool sound" id="sound" aria-label="背景音乐" aria-pressed="false" title="切换背景音乐">
+          <svg class="icon" aria-hidden="true"><use href="#i-music"/></svg><span>音乐</span>
+        </button>
+        <button type="button" class="tool fullscreen" id="fullscreen" aria-label="全屏" aria-pressed="false" title="切换全屏">
+          <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage" aria-labelledby="heading">
+      <div class="aura" aria-hidden="true"></div>
+      <canvas id="snow" aria-hidden="true"></canvas>
+
+      <section class="intro">
+        <p class="kicker"><span></span> WINTER SIGNAL <b>01</b></p>
+        <h1 id="heading"><span>Aurora</span><em>Wish<span class="title-dot">.</span></em></h1>
+        <p class="tagline">在极光下点亮一颗星</p>
+        <p class="intro-copy">张开手掌，看圣诞树散成星河。<br>轻捏指尖，放飞一颗许愿星。</p>
+        <div class="intro-actions">
+          <button type="button" id="camera-toggle" class="camera-cta" aria-pressed="false" aria-controls="camera-card">
+            <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
+            <span id="camera-label">开启手势控制</span>
+            <svg class="icon cta-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+          <button type="button" id="galaxy-toggle" class="galaxy-cta" aria-controls="wish-scene" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg><span id="galaxy-label">散成星河</span>
+          </button>
+        </div>
+        <p id="camera-hint" class="privacy"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>摄像头画面仅在此设备处理</p>
+        <p id="camera-error" class="camera-error" role="status" hidden></p>
+      </section>
+
+      <section class="scene" id="wish-scene" aria-label="互动圣诞许愿树">
+        <div class="orbit" aria-hidden="true">
+          <svg viewBox="0 0 400 400" fill="none" focusable="false">
+            <circle cx="200" cy="200" r="183" class="orbit-base"/>
+            <circle cx="200" cy="200" r="172" class="orbit-dash"/>
+            <circle cx="200" cy="200" r="149" class="orbit-inner"/>
+            <circle cx="200" cy="200" r="159" class="orbit-inner" stroke-dasharray="1 5"/>
+            <g class="orbit-segments">
+              <path d="M29 135a183 183 0 0 1 37-60m38-31a183 183 0 0 1 61-24m186 76a183 183 0 0 1 29 76m-9 93a183 183 0 0 1-80 93M58 316a183 183 0 0 1-32-67"/>
+              <path d="M52 107a175 175 0 0 1 34-39m228 265a175 175 0 0 1-43 27"/>
+            </g>
+            <path d="M200 4v15m0 362v15M4 200h15m362 0h15M58 58l9 9m266 266 9 9m0-284-9 9m-266 266-9 9" class="orbit-ticks"/>
+            <path d="M17 196l4 4-4 4-4-4Zm366 0 4 4-4 4-4-4ZM196 17l4-4 4 4-4 4Z" class="orbit-markers"/>
+          </svg>
+          <span class="orbit-coordinate" aria-hidden="true">N&nbsp; / &nbsp;66.56°</span>
+        </div>
+        <div class="art" id="art" tabindex="0" role="group" aria-label="拖动或用左右方向键旋转，按空格许愿，按 G 散开或聚合，按 S 下雪">
+          <canvas id="tree" aria-hidden="true"></canvas>
+          <div class="tree-poster" aria-hidden="true"></div>
+        </div>
+        <button type="button" class="star-hit" id="wish" aria-label="点亮星星，许个愿" title="点亮星星，许个愿"></button>
+        <div class="wish-message" id="wish-message" role="status" aria-live="polite"></div>
+        <div class="scene-label" aria-hidden="true"><i></i><svg class="icon" focusable="false"><use href="#i-sparkle"/></svg><span id="scene-caption">BOREALIS · THE WISH TREE</span><i></i></div>
+      </section>
+
+      <aside class="controls" aria-label="操作指南">
+        <section class="camera-card" id="camera-card" hidden aria-label="摄像头预览">
+          <div class="camera-feed" id="camera-feed">
+            <video id="camera-video" autoplay playsinline muted></video>
+            <canvas id="hand-overlay" aria-hidden="true"></canvas>
+            <span class="feed-corner top-left"></span><span class="feed-corner top-right"></span><span class="feed-corner bottom-left"></span><span class="feed-corner bottom-right"></span>
+          </div>
+          <i class="charge feed-charge" aria-hidden="true"></i>
+          <div class="feed-bar">
+            <div class="feed-status"><span class="live-dot"></span><span id="tracking-status" role="status">等待手势</span></div>
+            <button type="button" class="camera-stop" id="camera-stop" aria-label="关闭摄像头" title="关闭摄像头"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+        </section>
+        <section class="guide" aria-labelledby="guide-title">
+          <div class="guide-kicker">GESTURE INTERFACE <span>01—04</span></div>
+          <h2 id="guide-title">手势指南</h2>
+          <ol>
+            <li data-gesture="spread"><span class="gesture-icon"><svg class="icon" aria-hidden="true"><use href="#i-palm"/></svg></span><div><strong>张开五指，稍停</strong><small>把树散成星河</small></div><i class="charge" aria-hidden="true"></i></li>
+            <li data-gesture="move"><span class="gesture-icon"><svg class="icon" aria-hidden="true"><use href="#i-move"/></svg></span><div><strong>左右移动手掌</strong><small>拨动眼前的星光</small></div></li>
+            <li data-gesture="pinch"><span class="gesture-icon"><svg class="icon" aria-hidden="true"><use href="#i-pinch"/></svg></span><div><strong>捏合拇指和食指</strong><small>放飞许愿流星</small></div></li>
+            <li data-gesture="fist"><span class="gesture-icon"><svg class="icon" aria-hidden="true"><use href="#i-fist"/></svg></span><div><strong>握紧拳头</strong><small>星尘归树，落下星雪</small></div></li>
+          </ol>
+        </section>
+        <p class="pointer-tip"><svg class="icon" aria-hidden="true"><use href="#i-mouse"/></svg><span id="pointer-tip-text">拖动旋转 · 点击树顶星星许愿</span></p>
+      </aside>
+    </main>
+
+    <footer class="colophon">
+      <span><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> 极光圣诞特别企划</span>
+      <span class="foot-greeting">Merry Christmas <i>✦</i> 世界，圣诞快乐</span>
+      <span class="foot-index">25 DEC <i></i> AURORA EDITION</span>
+    </footer>
+  </div>
+</body>
+</html>
