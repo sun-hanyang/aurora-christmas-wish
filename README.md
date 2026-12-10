@@ -10,6 +10,7 @@
 python3 serve.py
 ```
 
+https://sun-hanyang.github.io/aurora-christmas-wish/
 在浏览器打开终端显示的地址（默认 `http://localhost:8765`）。建议用 Chrome。不要双击 `index.html` 以文件方式打开；如果部署到其他设备访问，需要使用 HTTPS 来开启摄像头。
 
 ## 玩法
